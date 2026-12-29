@@ -20,7 +20,7 @@
 body {
   margin: 0;
   min-width: 320px;
-  background: #f0f2f5;
+  background: #f4f6f8;
   font-size: 14px;
 }
 
@@ -52,6 +52,7 @@ button {
   top: 0;
   z-index: 10;
   box-shadow: 0 1px 2px rgba(0, 0, 0, .12);
+  backdrop-filter: blur(14px);
 }
 
 .topbar-left, .topbar-right, .main-nav, .contact-tools {
@@ -121,6 +122,12 @@ button {
   place-items: center;
   color: #65676b;
   border-bottom: 3px solid transparent;
+}
+
+.nav-link:hover {
+  border-radius: 8px;
+  background: #f2f4f7;
+  border-bottom-color: transparent;
 }
 
 .nav-link svg, .circle-button svg {
@@ -203,6 +210,12 @@ button {
   max-width: 1920px;
   margin: 0 auto;
   padding: 20px 24px 40px;
+}
+
+.card {
+  border: 1px solid rgba(206, 208, 212, .72);
+  border-radius: 14px;
+  box-shadow: 0 8px 28px rgba(28, 30, 33, .06);
 }
 
 .left-rail, .right-rail {
@@ -310,6 +323,7 @@ button {
   padding: 12px;
   position: relative;
   overflow: hidden;
+  background: #fff;
 }
 
 .story {
@@ -413,6 +427,17 @@ button {
 .composer {
   padding: 12px 16px 8px;
   margin-top: 16px;
+}
+
+.composer-prompt,
+.search-box {
+  transition: background .15s ease, box-shadow .15s ease;
+}
+
+.composer-prompt:hover,
+.search-box:focus-within {
+  background: #e9edf3;
+  box-shadow: inset 0 0 0 1px rgba(8, 102, 255, .06);
 }
 
 .composer-top {
@@ -2116,6 +2141,10 @@ button {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(8, 102, 255, .10), transparent 28%),
+    radial-gradient(circle at 88% 82%, rgba(66, 183, 42, .08), transparent 24%),
+    #f4f6fa;
 }
 
 .auth-layout {
@@ -2127,6 +2156,35 @@ button {
   gap: 52px;
   margin: 0 auto;
   padding: 36px 0;
+}
+
+.auth-eyebrow {
+  display: inline-block;
+  margin-bottom: 14px;
+  padding: 7px 12px;
+  border: 1px solid rgba(8, 102, 255, .14);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .78);
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 6px 20px rgba(8, 102, 255, .06);
+}
+
+.auth-highlights {
+  display: flex;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.auth-highlights span {
+  padding: 8px 11px;
+  border: 1px solid #e2e5ea;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .82);
+  color: #50545a;
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .auth-intro .brand {
@@ -2168,8 +2226,28 @@ button {
 }
 
 .auth-card {
-  padding: 18px;
+  padding: 24px;
   text-align: center;
+  border: 1px solid rgba(206, 208, 212, .82);
+  border-radius: 18px;
+  box-shadow: 0 18px 50px rgba(28, 30, 33, .12);
+}
+
+.auth-card-heading {
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.auth-card-heading h2 {
+  margin: 0;
+  font-size: 24px;
+  letter-spacing: -.4px;
+}
+
+.auth-card-heading p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 14px;
 }
 
 .auth-card form > label {
@@ -2186,8 +2264,9 @@ button {
   margin-bottom: 14px;
   padding: 0 13px;
   border: 1px solid #ccd0d5;
-  border-radius: 6px;
+  border-radius: 10px;
   outline-color: var(--blue);
+  background: #fbfcfe;
 }
 
 .password-input {
