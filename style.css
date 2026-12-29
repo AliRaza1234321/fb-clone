@@ -1425,8 +1425,12 @@ button {
   gap: 12px;
   padding: 6px 10px;
   border-radius: 8px;
+  border: 0;
+  background: transparent;
   color: #444;
   font-size: 19px;
+  text-align: left;
+  cursor: pointer;
 }
 
 .sidebar-choice strong {
@@ -2011,6 +2015,27 @@ button {
   flex: 1;
   margin: 0;
   line-height: 1.4;
+}
+
+.notification-controls {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 2px;
+}
+
+.notification-controls button {
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #65676b;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.notification-controls button:hover {
+  background: #d8dadf;
 }
 
 .notification-card small {
