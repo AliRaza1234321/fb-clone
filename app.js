@@ -196,6 +196,16 @@ document.addEventListener("click", (event) => {
     case "close-composer":
       target.closest("dialog")?.close();
       break;
+    case "toggle-password": {
+      const password = document.querySelector(`#${target.dataset.target}`);
+      if (!password) break;
+      const visible = password.type === "text";
+      password.type = visible ? "password" : "text";
+      target.textContent = visible ? "Show" : "Hide";
+      target.setAttribute("aria-label", visible ? "Show password" : "Hide password");
+      target.setAttribute("aria-pressed", String(!visible));
+      break;
+    }
     case "edit-profile":
       showToast("Profile editing is coming soon.");
       break;
@@ -343,5 +353,28 @@ document.querySelector("#watch-search")?.addEventListener("input", (event) => {
 document.querySelector("#chat-search")?.addEventListener("input", (event) => {
   filterElements(event.currentTarget, ".conversation");
 });
+
+const signupPassword = document.querySelector("#signup-password");
+const signupConfirmation = document.querySelector("#signup-confirm-password");
+
+function updateSignupPasswordFeedback() {
+  if (!signupPassword || !signupConfirmation) return;
+  const password = signupPassword.value;
+  const confirmation = signupConfirmation.value;
+  const score = [
+    password.length >= 8,
+    /[A-Z]/.test(password),
+    /\d/.test(password),
+    /[^A-Za-z0-9]/.test(password)
+  ].filter(Boolean).length;
+  const strength = document.querySelector("[data-password-strength]");
+  strength.textContent = password ? `Password strength: ${score < 3 ? "Weak" : score === 3 ? "Good" : "Strong"}` : "";
+  const matches = !confirmation || password === confirmation;
+  signupConfirmation.setCustomValidity(matches ? "" : "Passwords do not match.");
+  document.querySelector("[data-password-match]").textContent = matches || !confirmation ? "" : "Passwords do not match.";
+}
+
+signupPassword?.addEventListener("input", updateSignupPasswordFeedback);
+signupConfirmation?.addEventListener("input", updateSignupPasswordFeedback);
 
 /* Keep the feed search scoped to posts when running on the home/profile screens. */

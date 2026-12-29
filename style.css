@@ -2097,6 +2097,40 @@ button {
   outline-color: var(--blue);
 }
 
+.password-input {
+  position: relative;
+  margin-bottom: 14px;
+}
+
+.password-input input {
+  margin-bottom: 0;
+  padding-right: 68px;
+}
+
+.password-input button {
+  position: absolute;
+  top: 0;
+  right: 8px;
+  height: 48px;
+  border: 0;
+  background: transparent;
+  color: var(--blue);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.password-strength, .password-match {
+  min-height: 18px;
+  margin: -8px 0 12px;
+  color: var(--muted);
+  text-align: left;
+  font-size: 12px;
+}
+
+.password-match {
+  color: #b42318;
+}
+
 .auth-submit {
   width: 100%;
   min-height: 46px;
