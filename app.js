@@ -32,12 +32,13 @@ const demoConversations = {
 function renderConversation(name) {
   const messages = document.querySelector(".chat-messages");
   if (!messages) return;
+  const history = getConversationHistory(name);
   messages.replaceChildren();
   const date = document.createElement("p");
   date.className = "chat-date";
   date.textContent = "TODAY";
   messages.append(date);
-  (demoConversations[name] || []).forEach(({ text, direction }) => {
+  history.forEach(({ text, direction }) => {
     const bubble = document.createElement("div");
     bubble.className = `message-bubble ${direction}`;
     bubble.textContent = text;
@@ -317,12 +318,18 @@ document.addEventListener("submit", (event) => {
     const input = messageForm.elements.message;
     const text = input.value.trim();
     if (!text) return;
+    const activeConversation = document.querySelector(".chat-header strong").textContent;
+    const storageKey = `friendspace.chat.${activeConversation}`;
+    const history = getConversationHistory(activeConversation);
+    history.push({ text, direction: "outgoing" });
+    sessionStorage.setItem(storageKey, JSON.stringify(history));
     const bubble = document.createElement("div");
     bubble.className = "message-bubble outgoing";
     bubble.textContent = text;
     const messages = document.querySelector(".chat-messages");
     messages.append(bubble);
     messages.scrollTop = messages.scrollHeight;
+    document.querySelector(".conversation.selected small").textContent = `You: ${text} · now`;
     input.value = "";
     input.focus();
     return;
@@ -372,6 +379,15 @@ function filterElements(input, selector) {
   document.querySelectorAll(selector).forEach((element) => {
     element.hidden = Boolean(query) && !element.textContent.toLocaleLowerCase().includes(query);
   });
+}
+
+function getConversationHistory(name) {
+  const savedHistory = sessionStorage.getItem(`friendspace.chat.${name}`);
+  const history = savedHistory ? JSON.parse(savedHistory) : demoConversations[name] || [];
+  if (!Array.isArray(history)) {
+    throw new TypeError(`Saved chat history for ${name} is invalid.`);
+  }
+  return history;
 }
 
 document.querySelector("#site-search")?.addEventListener("input", (event) => {
