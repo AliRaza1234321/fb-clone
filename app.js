@@ -46,6 +46,18 @@ function renderConversation(name) {
   });
 }
 
+function updateNotificationView() {
+  const filter = document.body.dataset.notificationFilter || "all";
+  const notifications = document.querySelectorAll("[data-notification]");
+  notifications.forEach((notification) => {
+    notification.hidden = filter === "unread" && !notification.classList.contains("unread");
+  });
+  const count = document.querySelector("#unread-count");
+  if (count) {
+    count.textContent = String(document.querySelectorAll(".notification-card.unread").length);
+  }
+}
+
 function addComment(form) {
   const input = form.elements.comment;
   const text = input.value.trim();
@@ -291,14 +303,25 @@ document.addEventListener("click", (event) => {
     case "mark-read":
       document.querySelectorAll(".notification-card.unread").forEach((notification) => notification.classList.remove("unread"));
       document.querySelectorAll(".notification-unread").forEach((dot) => dot.remove());
+      updateNotificationView();
       showToast("Notifications marked as read.");
       break;
     case "filter-notifications":
       document.querySelectorAll("[data-filter]").forEach((filter) => filter.classList.remove("selected"));
       target.classList.add("selected");
-      document.querySelectorAll("[data-notification]").forEach((notification) => {
-        notification.hidden = target.dataset.filter === "unread" && !notification.classList.contains("unread");
-      });
+      document.body.dataset.notificationFilter = target.dataset.filter;
+      updateNotificationView();
+      break;
+    case "read-notification": {
+      const notification = target.closest("[data-notification]");
+      notification.classList.remove("unread");
+      notification.querySelector(".notification-unread")?.remove();
+      updateNotificationView();
+      break;
+    }
+    case "dismiss-notification":
+      target.closest("[data-notification]")?.remove();
+      updateNotificationView();
       break;
     case "notification-settings":
       showToast("Notification settings are coming soon.");
@@ -435,5 +458,7 @@ function updateSignupPasswordFeedback() {
 
 signupPassword?.addEventListener("input", updateSignupPasswordFeedback);
 signupConfirmation?.addEventListener("input", updateSignupPasswordFeedback);
+
+updateNotificationView();
 
 /* Keep the feed search scoped to posts when running on the home/profile screens. */

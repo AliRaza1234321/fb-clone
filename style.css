@@ -2017,6 +2017,27 @@ button {
   line-height: 1.4;
 }
 
+.notification-controls {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 2px;
+}
+
+.notification-controls button {
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #65676b;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.notification-controls button:hover {
+  background: #d8dadf;
+}
+
 .notification-card small {
   display: block;
   margin-top: 4px;
