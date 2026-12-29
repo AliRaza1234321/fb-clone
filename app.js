@@ -486,12 +486,20 @@ function updateMarketplaceListings() {
   const search = document.querySelector("#market-search")?.value || document.querySelector("#site-search")?.value || "";
   const query = search.trim().toLocaleLowerCase();
   const filter = document.body.dataset.listingFilter || "all";
-  document.querySelectorAll("[data-listing]").forEach((listing) => {
+  const listings = Array.from(document.querySelectorAll("[data-listing]"));
+  listings.forEach((listing) => {
     const saveButton = listing.querySelector("[data-action='save-listing']");
     const saved = saveButton?.classList.contains("is-saved");
     const matchesQuery = listing.textContent.toLocaleLowerCase().includes(query);
     listing.hidden = !matchesQuery || (filter === "saved" && !saved);
   });
+  const sort = document.querySelector("#listing-sort")?.value || "featured";
+  const direction = sort === "price-low" ? 1 : -1;
+  listings.sort((first, second) => sort === "featured"
+    ? Number(first.dataset.featuredOrder) - Number(second.dataset.featuredOrder)
+    : direction * (Number(first.dataset.price) - Number(second.dataset.price)));
+  const grid = document.querySelector(".listing-grid");
+  listings.forEach((listing) => grid.append(listing));
 }
 
 document.querySelector("#site-search")?.addEventListener("input", (event) => {
@@ -502,6 +510,8 @@ document.querySelector("#site-search")?.addEventListener("input", (event) => {
 document.querySelector("#market-search")?.addEventListener("input", (event) => {
   updateMarketplaceListings();
 });
+
+document.querySelector("#listing-sort")?.addEventListener("change", updateMarketplaceListings);
 
 document.querySelector("#watch-search")?.addEventListener("input", (event) => {
   filterElements(event.currentTarget, "[data-video]");
