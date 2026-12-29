@@ -293,6 +293,13 @@ document.addEventListener("click", (event) => {
       document.querySelectorAll(".notification-unread").forEach((dot) => dot.remove());
       showToast("Notifications marked as read.");
       break;
+    case "filter-notifications":
+      document.querySelectorAll("[data-filter]").forEach((filter) => filter.classList.remove("selected"));
+      target.classList.add("selected");
+      document.querySelectorAll("[data-notification]").forEach((notification) => {
+        notification.hidden = target.dataset.filter === "unread" && !notification.classList.contains("unread");
+      });
+      break;
     case "notification-settings":
       showToast("Notification settings are coming soon.");
       break;
