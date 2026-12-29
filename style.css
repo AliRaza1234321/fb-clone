@@ -1541,6 +1541,7 @@ button {
 }
 
 .person-card, .group-card, .listing-card {
+  position: relative;
   min-width: 0;
   overflow: hidden;
   border: 1px solid var(--line);
@@ -1759,6 +1760,25 @@ button {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
+}
+
+.save-listing {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .94);
+  color: #1c1e21;
+  font-size: 23px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .2);
+  cursor: pointer;
+}
+
+.save-listing.is-saved {
+  color: #e11d48;
 }
 
 .listing-image {

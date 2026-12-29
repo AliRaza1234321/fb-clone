@@ -289,6 +289,14 @@ document.addEventListener("click", (event) => {
     case "listing":
       showToast("Listing details are available from the seller.");
       break;
+    case "save-listing": {
+      const saved = target.classList.toggle("is-saved");
+      target.textContent = saved ? "♥" : "♡";
+      target.setAttribute("aria-pressed", String(saved));
+      target.setAttribute("aria-label", saved ? "Remove from saved listings" : "Save listing");
+      showToast(saved ? "Listing saved." : "Listing removed from saved.");
+      break;
+    }
     case "sell":
       showToast("Create listing is ready.");
       break;
