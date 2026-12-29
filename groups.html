@@ -25,9 +25,19 @@
         <article class="group-card"><img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=700&q=80" alt="Camera in a photography community"><div><strong>City photography</strong><small>9.2K members · 12 new posts today</small><button class="button button-primary" data-action="join-group">Join group</button></div></article>
         <article class="group-card"><img src="https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=700&q=80" alt="Coffee and books in a reading community"><div><strong>Readers &amp; coffee</strong><small>5.6K members · 6 new posts today</small><button class="button button-primary" data-action="join-group">Join group</button></div></article>
       </div></section>
-      <section class="screen-card card" id="your-groups"><div class="section-heading"><h2>Your groups</h2><a href="#your-groups">See all</a></div><a class="group-row" href="#your-groups"><span class="group-avatar" style="--photo:url('https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=100&q=80')"></span><span><strong>Weekend hikers</strong><small>Last active 18 minutes ago</small></span><span class="group-chevron">›</span></a><a class="group-row" href="#your-groups"><span class="group-avatar" style="--photo:url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=100&q=80')"></span><span><strong>City photography</strong><small>Last active yesterday</small></span><span class="group-chevron">›</span></a></section>
+      <section class="screen-card card" id="your-groups"><div class="section-heading"><h2>Your groups</h2><a href="#your-groups">See all</a></div><div data-group-list><a class="group-row" href="#your-groups"><span class="group-avatar" style="--photo:url('https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=100&q=80')"></span><span><strong>Weekend hikers</strong><small>Last active 18 minutes ago</small></span><span class="group-chevron">›</span></a><a class="group-row" href="#your-groups"><span class="group-avatar" style="--photo:url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=100&q=80')"></span><span><strong>City photography</strong><small>Last active yesterday</small></span><span class="group-chevron">›</span></a></div></section>
     </section>
   </main>
+  <dialog class="group-dialog" aria-labelledby="group-dialog-title">
+    <form data-group-form>
+      <div class="dialog-heading"><h2 id="group-dialog-title">Create a group</h2><button type="button" class="circle-button" data-action="close-group-dialog" aria-label="Close">×</button></div>
+      <p class="signup-subheading">Bring people together around a shared interest.</p>
+      <label for="group-name">Group name</label><input id="group-name" name="name" maxlength="60" required>
+      <label for="group-description">Description</label><textarea id="group-description" name="description" maxlength="240" placeholder="What is your group about?"></textarea>
+      <label for="group-privacy">Privacy</label><select id="group-privacy" name="privacy"><option value="Public">Public</option><option value="Private">Private</option></select>
+      <button class="button button-primary publish-button" type="submit">Create</button>
+    </form>
+  </dialog>
   <div class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

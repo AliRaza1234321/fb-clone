@@ -313,7 +313,11 @@ document.addEventListener("click", (event) => {
       showToast("You joined the group.");
       break;
     case "create-group":
-      showToast("Create group is ready.");
+      document.querySelector(".group-dialog")?.showModal();
+      document.querySelector("#group-name")?.focus();
+      break;
+    case "close-group-dialog":
+      target.closest("dialog")?.close();
       break;
     case "mark-read":
       document.querySelectorAll(".notification-card.unread").forEach((notification) => notification.classList.remove("unread"));
@@ -357,6 +361,49 @@ document.addEventListener("click", (event) => {
 });
 
 document.addEventListener("submit", (event) => {
+  const groupForm = event.target.closest("[data-group-form]");
+  if (groupForm) {
+    event.preventDefault();
+    const name = groupForm.elements.name.value.trim();
+    const description = groupForm.elements.description.value.trim();
+    const privacy = groupForm.elements.privacy.value;
+    const groupList = document.querySelector("[data-group-list]");
+    if (!name || !groupList) return;
+
+    const row = document.createElement("a");
+    row.className = "group-row";
+    row.href = "#your-groups";
+    row.title = description;
+    const avatar = document.createElement("span");
+    avatar.className = "group-avatar";
+    avatar.textContent = name.charAt(0).toUpperCase();
+    const details = document.createElement("span");
+    const groupName = document.createElement("strong");
+    groupName.textContent = name;
+    const meta = document.createElement("small");
+    meta.textContent = `${privacy} group · Created just now`;
+    details.append(groupName, meta);
+    const arrow = document.createElement("span");
+    arrow.className = "group-chevron";
+    arrow.textContent = "›";
+    row.append(avatar, details, arrow);
+    groupList.prepend(row);
+
+    const shortcut = document.createElement("a");
+    shortcut.className = "sidebar-choice";
+    shortcut.href = "#your-groups";
+    const shortcutAvatar = avatar.cloneNode();
+    const shortcutName = document.createElement("strong");
+    shortcutName.textContent = name;
+    shortcut.append(shortcutAvatar, shortcutName);
+    document.querySelector(".page-sidebar").append(shortcut);
+
+    groupForm.reset();
+    groupForm.closest("dialog").close();
+    showToast("Your group was created.");
+    return;
+  }
+
   const messageForm = event.target.closest("[data-message-form]");
   if (messageForm) {
     event.preventDefault();
