@@ -2364,3 +2364,341 @@ button {
     font-size: 17px;
   }
 }
+
+body[data-page="friends"] .screen-heading {
+  margin-bottom: 10px;
+}
+
+.friends-welcome {
+  min-height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  position: relative;
+  padding: 24px 30px;
+  border: 1px solid #dce8fa;
+  border-radius: 14px;
+  background: linear-gradient(115deg, #fff 30%, #e9f3ff 100%);
+}
+
+.friends-welcome-copy {
+  position: relative;
+  z-index: 1;
+}
+
+.friends-welcome .eyebrow {
+  margin-bottom: 6px;
+}
+
+.friends-welcome h1 {
+  margin: 0;
+  font-size: 32px;
+  letter-spacing: -.7px;
+}
+
+.friends-welcome-copy > p:last-child {
+  margin: 7px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.friends-welcome-art {
+  position: absolute;
+  right: 32px;
+  top: -42px;
+  color: rgba(8, 102, 255, .1);
+  font-size: 220px;
+  line-height: 1;
+  transform: rotate(-14deg);
+}
+
+.friends-tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  margin: 12px 0 18px;
+  padding: 3px 0;
+  scrollbar-width: none;
+}
+
+.friends-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.friends-tabs a {
+  display: inline-flex;
+  min-height: 38px;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 7px;
+  padding: 0 15px;
+  border: 1px solid #e0e4eb;
+  border-radius: 22px;
+  background: #fff;
+  color: #465367;
+  font-weight: 600;
+  transition: background .15s ease, color .15s ease, border-color .15s ease;
+}
+
+.friends-tabs a:hover, .friends-tabs a.active {
+  border-color: #d4e5ff;
+  background: #e7f3ff;
+  color: var(--blue);
+}
+
+.friends-tabs a span {
+  min-width: 19px;
+  height: 19px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #d6e8ff;
+  font-size: 11px;
+}
+
+.friends-section {
+  padding: 20px;
+  border: 1px solid #eaecf0;
+  border-radius: 13px;
+}
+
+.friends-section .section-heading {
+  margin-bottom: 16px;
+}
+
+.friends-section .section-heading h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 20px;
+}
+
+.friends-section .section-heading .eyebrow {
+  margin-bottom: 4px;
+}
+
+.friends-section .section-heading > a {
+  padding: 8px 10px;
+  border-radius: 7px;
+  font-weight: 600;
+}
+
+.friends-section .section-heading > a:hover {
+  background: #f0f6ff;
+}
+
+.friends-section .people-grid {
+  gap: 14px;
+}
+
+body[data-page="friends"] .person-card {
+  border-color: #e4e8ee;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(27, 49, 77, .045);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+
+body[data-page="friends"] .person-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(27, 49, 77, .11);
+}
+
+.person-photo {
+  position: relative;
+  overflow: hidden;
+  background: #e4e6eb;
+}
+
+.person-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.1;
+  object-fit: cover;
+  transition: transform .3s ease;
+}
+
+.person-card:hover .person-photo img {
+  transform: scale(1.035);
+}
+
+.request-card .person-photo::after {
+  content: "";
+  position: absolute;
+  inset: 48% 0 0;
+  background: linear-gradient(transparent, rgba(0, 0, 0, .45));
+  pointer-events: none;
+}
+
+.photo-badge {
+  position: absolute;
+  z-index: 1;
+  left: 10px;
+  bottom: 10px;
+  color: white;
+  font-size: 11px;
+  font-weight: 600;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .5);
+}
+
+body[data-page="friends"] .person-info {
+  gap: 8px;
+  padding: 13px;
+}
+
+body[data-page="friends"] .person-info strong {
+  font-size: 16px;
+  letter-spacing: -.15px;
+}
+
+body[data-page="friends"] .person-info small {
+  color: #747b87;
+}
+
+.mutual-stack {
+  display: flex;
+  align-items: center;
+  min-height: 24px;
+  margin: -1px 0 1px;
+}
+
+.mutual-stack span {
+  width: 23px;
+  height: 23px;
+  margin-right: -6px;
+  border: 2px solid white;
+  border-radius: 50%;
+  background: #d9e1eb var(--avatar) center / cover;
+}
+
+body[data-page="friends"] .person-info .button {
+  min-height: 36px;
+  border-radius: 7px;
+}
+
+body[data-page="friends"] .person-info .button-primary {
+  box-shadow: 0 2px 5px rgba(8, 102, 255, .15);
+}
+
+.friend-directory {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 20px;
+}
+
+.friend-row {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px;
+  border-top: 1px solid #edf0f4;
+  border-radius: 9px;
+  transition: background .15s ease;
+}
+
+.friend-row:hover {
+  background: #f5f8fc;
+}
+
+.friend-row .avatar {
+  width: 48px;
+  height: 48px;
+}
+
+.friend-row > span:nth-child(2) {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.friend-row small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.friend-row-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #65676b;
+}
+
+.friend-online {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #31a24c;
+}
+
+.friend-more {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border-radius: 50%;
+  background: #f0f2f5;
+  font-size: 18px;
+  letter-spacing: 1px;
+}
+
+@media (max-width: 620px) {
+  .friends-welcome {
+    min-height: 130px;
+    padding: 20px;
+    border-radius: 0;
+  }
+
+  .friends-welcome h1 {
+    font-size: 28px;
+  }
+
+  .friends-welcome-art {
+    right: 8px;
+    top: -22px;
+    font-size: 170px;
+  }
+
+  .friends-tabs {
+    margin: 10px 2px 14px;
+  }
+
+  .friends-tabs a {
+    min-height: 35px;
+    padding: 0 12px;
+    font-size: 13px;
+  }
+
+  .friends-section {
+    padding: 15px 12px;
+    border-radius: 10px;
+  }
+
+  .friends-section .people-grid {
+    gap: 9px;
+  }
+
+  body[data-page="friends"] .person-info {
+    padding: 10px;
+  }
+
+  body[data-page="friends"] .person-info strong {
+    font-size: 14px;
+  }
+
+  body[data-page="friends"] .person-info .button {
+    min-height: 34px;
+    padding: 0 8px;
+    font-size: 13px;
+  }
+
+  .friend-directory {
+    grid-template-columns: 1fr;
+  }
+
+  .friend-row {
+    padding: 9px 5px;
+  }
+}
