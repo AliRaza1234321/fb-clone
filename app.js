@@ -196,6 +196,16 @@ document.addEventListener("click", (event) => {
     case "close-composer":
       target.closest("dialog")?.close();
       break;
+    case "toggle-password": {
+      const password = document.querySelector(`#${target.dataset.target}`);
+      if (!password) break;
+      const visible = password.type === "text";
+      password.type = visible ? "password" : "text";
+      target.textContent = visible ? "Show" : "Hide";
+      target.setAttribute("aria-label", visible ? "Show password" : "Hide password");
+      target.setAttribute("aria-pressed", String(!visible));
+      break;
+    }
     case "edit-profile":
       showToast("Profile editing is coming soon.");
       break;
