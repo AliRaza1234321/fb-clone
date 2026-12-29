@@ -2119,6 +2119,18 @@ button {
   cursor: pointer;
 }
 
+.password-strength, .password-match {
+  min-height: 18px;
+  margin: -8px 0 12px;
+  color: var(--muted);
+  text-align: left;
+  font-size: 12px;
+}
+
+.password-match {
+  color: #b42318;
+}
+
 .auth-submit {
   width: 100%;
   min-height: 46px;
