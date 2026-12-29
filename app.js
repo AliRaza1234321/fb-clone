@@ -289,6 +289,21 @@ document.addEventListener("click", (event) => {
     case "listing":
       showToast("Listing details are available from the seller.");
       break;
+    case "save-listing": {
+      const saved = target.classList.toggle("is-saved");
+      target.textContent = saved ? "♥" : "♡";
+      target.setAttribute("aria-pressed", String(saved));
+      target.setAttribute("aria-label", saved ? "Remove from saved listings" : "Save listing");
+      updateMarketplaceListings();
+      showToast(saved ? "Listing saved." : "Listing removed from saved.");
+      break;
+    }
+    case "filter-listings":
+      document.querySelectorAll(".marketplace-filter").forEach((filter) => filter.classList.remove("selected"));
+      target.classList.add("selected");
+      document.body.dataset.listingFilter = target.dataset.filter;
+      updateMarketplaceListings();
+      break;
     case "sell":
       showToast("Create listing is ready.");
       break;
@@ -420,12 +435,25 @@ function getConversationHistory(name) {
   return history;
 }
 
+function updateMarketplaceListings() {
+  const search = document.querySelector("#market-search")?.value || document.querySelector("#site-search")?.value || "";
+  const query = search.trim().toLocaleLowerCase();
+  const filter = document.body.dataset.listingFilter || "all";
+  document.querySelectorAll("[data-listing]").forEach((listing) => {
+    const saveButton = listing.querySelector("[data-action='save-listing']");
+    const saved = saveButton?.classList.contains("is-saved");
+    const matchesQuery = listing.textContent.toLocaleLowerCase().includes(query);
+    listing.hidden = !matchesQuery || (filter === "saved" && !saved);
+  });
+}
+
 document.querySelector("#site-search")?.addEventListener("input", (event) => {
-  filterElements(event.currentTarget, "[data-post], [data-listing], [data-video], [data-notification], .person-card, .group-card, .conversation");
+  filterElements(event.currentTarget, "[data-post], [data-video], [data-notification], .person-card, .group-card, .conversation");
+  updateMarketplaceListings();
 });
 
 document.querySelector("#market-search")?.addEventListener("input", (event) => {
-  filterElements(event.currentTarget, "[data-listing]");
+  updateMarketplaceListings();
 });
 
 document.querySelector("#watch-search")?.addEventListener("input", (event) => {
