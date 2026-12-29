@@ -9,6 +9,43 @@ function showToast(message) {
   toastTimer = window.setTimeout(() => toast.classList.remove("visible"), 2400);
 }
 
+const demoConversations = {
+  "Sophie Turner": [
+    { text: "Hey! Are we still on for coffee this weekend?", direction: "incoming" },
+    { text: "Absolutely! I found a new little place downtown ☕", direction: "outgoing" },
+    { text: "That sounds perfect!", direction: "incoming" }
+  ],
+  "Jordan Lee": [
+    { text: "The trail from yesterday was amazing!", direction: "incoming" },
+    { text: "I know—let's do it again soon.", direction: "outgoing" }
+  ],
+  "Maya Patel": [
+    { text: "Are you free Saturday morning?", direction: "incoming" },
+    { text: "Yes! Let's plan something fun.", direction: "outgoing" }
+  ],
+  "Chris Evans": [
+    { text: "Thanks for sharing those photos!", direction: "outgoing" },
+    { text: "Of course. I'll send you the rest later.", direction: "incoming" }
+  ]
+};
+
+function renderConversation(name) {
+  const messages = document.querySelector(".chat-messages");
+  if (!messages) return;
+  const history = getConversationHistory(name);
+  messages.replaceChildren();
+  const date = document.createElement("p");
+  date.className = "chat-date";
+  date.textContent = "TODAY";
+  messages.append(date);
+  history.forEach(({ text, direction }) => {
+    const bubble = document.createElement("div");
+    bubble.className = `message-bubble ${direction}`;
+    bubble.textContent = text;
+    messages.append(bubble);
+  });
+}
+
 function addComment(form) {
   const input = form.elements.comment;
   const text = input.value.trim();
@@ -269,7 +306,7 @@ document.addEventListener("click", (event) => {
       target.querySelector(".unread-dot")?.remove();
       document.querySelector(".chat-header strong").textContent = target.dataset.chatName;
       document.querySelector(".chat-header .avatar").style.setProperty("--avatar", target.querySelector(".avatar").style.getPropertyValue("--avatar"));
-      document.querySelector(".chat-messages").innerHTML = '<p class="chat-date">TODAY</p>';
+      renderConversation(target.dataset.chatName);
       break;
   }
 });
@@ -281,12 +318,18 @@ document.addEventListener("submit", (event) => {
     const input = messageForm.elements.message;
     const text = input.value.trim();
     if (!text) return;
+    const activeConversation = document.querySelector(".chat-header strong").textContent;
+    const storageKey = `friendspace.chat.${activeConversation}`;
+    const history = getConversationHistory(activeConversation);
+    history.push({ text, direction: "outgoing" });
+    sessionStorage.setItem(storageKey, JSON.stringify(history));
     const bubble = document.createElement("div");
     bubble.className = "message-bubble outgoing";
     bubble.textContent = text;
     const messages = document.querySelector(".chat-messages");
     messages.append(bubble);
     messages.scrollTop = messages.scrollHeight;
+    document.querySelector(".conversation.selected small").textContent = `You: ${text} · now`;
     input.value = "";
     input.focus();
     return;
@@ -336,6 +379,15 @@ function filterElements(input, selector) {
   document.querySelectorAll(selector).forEach((element) => {
     element.hidden = Boolean(query) && !element.textContent.toLocaleLowerCase().includes(query);
   });
+}
+
+function getConversationHistory(name) {
+  const savedHistory = sessionStorage.getItem(`friendspace.chat.${name}`);
+  const history = savedHistory ? JSON.parse(savedHistory) : demoConversations[name] || [];
+  if (!Array.isArray(history)) {
+    throw new TypeError(`Saved chat history for ${name} is invalid.`);
+  }
+  return history;
 }
 
 document.querySelector("#site-search")?.addEventListener("input", (event) => {
