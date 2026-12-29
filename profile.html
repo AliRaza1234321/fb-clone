@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f0f2f5">
+  <title>Alex Morgan | friendspace</title>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body data-page="profile">
+  <header class="topbar">
+    <div class="topbar-left"><a class="brand" href="index.html" aria-label="friendspace home">f</a><label class="search-box" for="site-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 4 4"></path></svg><input id="site-search" type="search" placeholder="Search friendspace"></label></div>
+    <nav class="main-nav" aria-label="Main navigation"><a class="nav-link" href="index.html" aria-label="Home"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"></path></svg></a><a class="nav-link" href="friends.html" aria-label="Friends"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20v-1.5a6.5 6.5 0 0 1 13 0V20zM16 5a3.5 3.5 0 0 1 0 6.8M18 14a5 5 0 0 1 3.5 4.8V20h-4"></path></svg></a><a class="nav-link" href="watch.html" aria-label="Watch"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m10 9 5 3-5 3z"></path></svg></a><a class="nav-link" href="marketplace.html" aria-label="Marketplace"><svg viewBox="0 0 24 24"><path d="M3 9h18l-1.5-5h-15zM5 9v11h14V9M9 20v-6h6v6M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"></path></svg></a></nav>
+    <div class="topbar-right"><button class="circle-button mobile-menu-button" data-action="menu" aria-label="Open menu"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button><a class="circle-button" href="notifications.html" aria-label="Notifications"><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"></path></svg><span class="notification-dot"></span></a><a class="avatar avatar-small" href="profile.html" aria-label="Your profile" style="--avatar:url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80')"></a></div>
+  </header>
+
+  <main class="profile-page">
+    <section class="profile-hero card">
+      <div class="cover-photo" role="img" aria-label="Mountain landscape cover photo" style="--cover:url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1800&q=85')"></div>
+      <div class="profile-main">
+        <div class="profile-identity">
+          <span class="avatar profile-avatar" style="--avatar:url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=85')"></span>
+          <div><h1>Alex Morgan</h1><p>842 friends</p></div>
+        </div>
+        <div class="profile-actions"><button class="button button-primary" data-action="add-story">＋ Add to story</button><button class="button button-secondary" data-action="edit-profile">✎ Edit profile</button></div>
+      </div>
+      <div class="profile-tabs"><a class="active" href="#posts">Posts</a><a href="#about">About</a><a href="#friends">Friends</a><a href="#photos">Photos</a><a href="#more">More⌄</a><button class="icon-button" data-action="more" aria-label="More profile options">···</button></div>
+    </section>
+
+    <div class="profile-columns">
+      <div class="profile-left">
+        <section class="card about-card" id="about"><h2>Intro</h2><p class="bio">Collecting little moments and finding new places to get lost. ✨</p><button class="button button-secondary full-width" data-action="edit-profile">Edit bio</button><div class="about-line"><span>⌂</span> Lives in <strong>Portland, Oregon</strong></div><div class="about-line"><span>♡</span> Followed by <strong>Jordan Lee</strong> and <strong>12 others</strong></div><button class="button button-secondary full-width" data-action="more">Edit details</button></section>
+        <section class="card photos-card"><div class="section-heading"><h2>Photos</h2><a href="#photos">See all photos</a></div><div class="photo-grid" id="photos"><img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=400&q=80" alt="Mountain lake"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=400&q=80" alt="Landscape at sunset"><img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=400&q=80" alt="Sunrise over a green field"><img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=400&q=80" alt="Sunlight through a forest"></div></section>
+        <section class="card friends-card" id="friends"><div class="section-heading"><h2>Friends</h2><a href="#friends">See all friends</a></div><p>842 friends</p><div class="friend-grid"><a href="profile.html"><span class="avatar" style="--avatar:url('https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80')"></span><strong>Jordan Lee</strong></a><a href="profile.html"><span class="avatar" style="--avatar:url('https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=200&q=80')"></span><strong>Maya Patel</strong></a><a href="profile.html"><span class="avatar" style="--avatar:url('https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=80')"></span><strong>Chris Evans</strong></a></div></section>
+      </div>
+      <div class="profile-feed" id="posts">
+        <section class="composer card"><div class="composer-top"><a class="avatar" href="profile.html" style="--avatar:url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80')"></a><button class="composer-prompt" data-action="compose">What's on your mind, Alex?</button></div><div class="card-divider"></div><div class="composer-actions"><button data-action="compose"><span class="action-emoji live">▣</span>Live video</button><button data-action="photo"><span class="action-emoji photo">▧</span>Photo/video</button><button data-action="feeling"><span class="action-emoji feeling">☺</span>Feeling/activity</button></div></section>
+        <div class="feed-controls"><h2>Posts</h2><button class="button button-secondary" data-action="more">☷ Filters</button></div>
+        <section class="post card" data-post><div class="post-header"><a class="avatar" href="profile.html" style="--avatar:url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80')"></a><div class="post-author"><a href="profile.html"><strong>Alex Morgan</strong></a><span>2 days ago · ◎</span></div><button class="icon-button post-menu" data-action="post-menu" aria-label="Post options">···</button></div><p class="post-copy">A little weekend reset. Grateful for fresh air and good company 🌲</p><a class="post-image-link" href="post.html"><img class="post-image" src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1200&q=85" alt="A peaceful lake surrounded by mountains"></a><div class="post-meta"><span class="reaction-stack"><span class="reaction-like">♥</span><span class="reaction-love">♥</span></span><span class="reaction-count">64</span><a href="post.html">9 comments · 2 shares</a></div><div class="card-divider"></div><div class="post-actions"><button class="like-button" data-action="like"><span>♡</span> Like</button><a href="post.html"><span>▢</span> Comment</a><button data-action="share"><span>↗</span> Share</button></div><div class="quick-comment"><a class="avatar avatar-tiny" href="profile.html" style="--avatar:url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80')"></a><form data-comment-form><input name="comment" placeholder="Write a comment..." aria-label="Write a comment"><button aria-label="Send comment">➤</button></form></div></section>
+      </div>
+    </div>
+  </main>
+  <dialog class="composer-dialog" aria-labelledby="composer-title">
+    <form data-post-form>
+      <div class="dialog-heading"><h2 id="composer-title">Create post</h2><button type="button" class="circle-button" data-action="close-composer" aria-label="Close">×</button></div>
+      <div class="dialog-author"><span class="avatar avatar-small" style="--avatar:url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80')"></span><strong>Alex Morgan</strong></div>
+      <label class="visually-hidden" for="post-message">What's on your mind?</label>
+      <textarea id="post-message" name="message" placeholder="What's on your mind, Alex?" required></textarea>
+      <div class="dialog-footer"><span>Add to your post</span><label class="photo-picker" for="post-photo"><span class="action-emoji photo" aria-hidden="true">▧</span> Photo/video</label><input class="visually-hidden" id="post-photo" name="photo" type="file" accept="image/*"></div>
+      <button class="button button-primary publish-button" type="submit">Post</button>
+    </form>
+  </dialog>
+  <div class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

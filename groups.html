@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f0f2f5">
+  <title>Groups | friendspace</title>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body data-page="groups">
+  <header class="topbar">
+    <div class="topbar-left"><a class="brand" href="index.html" aria-label="friendspace home">f</a><label class="search-box" for="site-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 4 4"></path></svg><input id="site-search" type="search" placeholder="Search friendspace"></label></div>
+    <nav class="main-nav" aria-label="Main navigation"><a class="nav-link" href="index.html" aria-label="Home"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"></path></svg></a><a class="nav-link" href="friends.html" aria-label="Friends"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20v-1.5a6.5 6.5 0 0 1 13 0V20zM16 5a3.5 3.5 0 0 1 0 6.8M18 14a5 5 0 0 1 3.5 4.8V20h-4"></path></svg></a><a class="nav-link" href="watch.html" aria-label="Watch"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m10 9 5 3-5 3z"></path></svg></a><a class="nav-link" href="marketplace.html" aria-label="Marketplace"><svg viewBox="0 0 24 24"><path d="M3 9h18l-1.5-5h-15zM5 9v11h14V9M9 20v-6h6v6M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"></path></svg></a></nav>
+    <div class="topbar-right"><button class="circle-button mobile-menu-button" data-action="menu" aria-label="Open menu"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button><a class="circle-button" href="notifications.html" aria-label="Notifications"><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"></path></svg><span class="notification-dot"></span></a><a class="avatar avatar-small" href="profile.html" aria-label="Your profile" style="--avatar:url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80')"></a></div>
+  </header>
+  <main class="layout screen-layout">
+    <aside class="page-sidebar card"><h1>Groups</h1><a class="sidebar-choice selected" href="groups.html">⌂ <strong>Your feed</strong></a><a class="sidebar-choice" href="#your-groups">▦ <strong>Your groups</strong></a><a class="sidebar-choice" href="#discover">✦ <strong>Discover</strong></a><button class="button button-primary full-width" data-action="create-group">＋ Create group</button><div class="sidebar-divider"></div><div class="sidebar-label">Groups you manage</div><a class="sidebar-choice" href="#your-groups"><span class="group-avatar" style="--photo:url('https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=100&q=80')"></span><strong>Weekend hikers</strong></a><a class="sidebar-choice" href="#your-groups"><span class="group-avatar" style="--photo:url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=100&q=80')"></span><strong>City photography</strong></a></aside>
+    <section class="screen-main">
+      <section class="screen-heading"><div><p class="eyebrow">PEOPLE WHO GET YOU</p><h1>Groups</h1></div><button class="button button-secondary" data-action="create-group">＋ Create group</button></section>
+      <section class="groups-feature card" style="--photo:url('https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=1200&q=85')"><div><p class="eyebrow">FIND YOUR PEOPLE</p><h2>Good things happen together.</h2><p>Discover a community for whatever you're into.</p><a class="button button-primary" href="#discover">Explore groups</a></div></section>
+      <section class="screen-card card" id="discover"><div class="section-heading"><h2>Suggested for you</h2><a href="#discover">See all</a></div><div class="group-grid">
+        <article class="group-card"><img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=700&q=80" alt="Mountain lake in a hiking community"><div><strong>Weekend hikers</strong><small>18K members · 4 new posts today</small><button class="button button-primary" data-action="join-group">Join group</button></div></article>
+        <article class="group-card"><img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=700&q=80" alt="Camera in a photography community"><div><strong>City photography</strong><small>9.2K members · 12 new posts today</small><button class="button button-primary" data-action="join-group">Join group</button></div></article>
+        <article class="group-card"><img src="https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=700&q=80" alt="Coffee and books in a reading community"><div><strong>Readers &amp; coffee</strong><small>5.6K members · 6 new posts today</small><button class="button button-primary" data-action="join-group">Join group</button></div></article>
+      </div></section>
+      <section class="screen-card card" id="your-groups"><div class="section-heading"><h2>Your groups</h2><a href="#your-groups">See all</a></div><a class="group-row" href="#your-groups"><span class="group-avatar" style="--photo:url('https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=100&q=80')"></span><span><strong>Weekend hikers</strong><small>Last active 18 minutes ago</small></span><span class="group-chevron">›</span></a><a class="group-row" href="#your-groups"><span class="group-avatar" style="--photo:url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=100&q=80')"></span><span><strong>City photography</strong><small>Last active yesterday</small></span><span class="group-chevron">›</span></a></section>
+    </section>
+  </main>
+  <div class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

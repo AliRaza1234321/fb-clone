@@ -1,0 +1,347 @@
+const toast = document.querySelector(".toast");
+let toastTimer;
+
+function showToast(message) {
+  if (!toast) return;
+  toast.textContent = message;
+  toast.classList.add("visible");
+  window.clearTimeout(toastTimer);
+  toastTimer = window.setTimeout(() => toast.classList.remove("visible"), 2400);
+}
+
+function addComment(form) {
+  const input = form.elements.comment;
+  const text = input.value.trim();
+  if (!text) {
+    input.focus();
+    return;
+  }
+
+  const post = form.closest("[data-post]");
+  const comment = document.createElement("div");
+  comment.className = "comment";
+  const avatar = document.createElement("span");
+  avatar.className = "avatar avatar-small";
+  avatar.setAttribute("aria-hidden", "true");
+  avatar.style.setProperty("--avatar", "url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80')");
+  const bubble = document.createElement("div");
+  bubble.className = "comment-bubble";
+  const name = document.createElement("strong");
+  name.textContent = "Alex Morgan";
+  const message = document.createElement("p");
+  message.textContent = text;
+  bubble.append(name, message);
+  comment.append(avatar, bubble);
+
+  const list = post.querySelector(".comment-list");
+  if (list) {
+    list.append(comment);
+  } else {
+    const quickComment = post.querySelector(".quick-comment");
+    quickComment.before(comment);
+    comment.classList.add("feed-comment");
+  }
+  const count = post.querySelector(".comment-count, .post-meta > a");
+  if (count) {
+    const current = count.textContent.match(/(\d+)\s+comments?(?:\s+·\s+(\d+)\s+shares?)?/i);
+    const comments = Number(current?.[1] || 0) + 1;
+    const shares = Number(current?.[2] || 0);
+    count.textContent = `${comments} comments · ${shares} shares`;
+  }
+  input.value = "";
+  input.focus();
+}
+
+function createPost(text, imageUrl) {
+  const post = document.createElement("article");
+  post.className = "post card";
+  post.dataset.post = "";
+
+  const header = document.createElement("div");
+  header.className = "post-header";
+  const avatarLink = document.createElement("a");
+  avatarLink.className = "avatar";
+  avatarLink.href = "profile.html";
+  avatarLink.style.setProperty("--avatar", "url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80')");
+  const author = document.createElement("div");
+  author.className = "post-author";
+  const authorLink = document.createElement("a");
+  authorLink.href = "profile.html";
+  const name = document.createElement("strong");
+  name.textContent = "Alex Morgan";
+  authorLink.append(name);
+  const time = document.createElement("span");
+  time.textContent = "Just now · ◎";
+  author.append(authorLink, time);
+  const menu = document.createElement("button");
+  menu.className = "icon-button post-menu";
+  menu.dataset.action = "post-menu";
+  menu.setAttribute("aria-label", "Post options");
+  menu.textContent = "···";
+  header.append(avatarLink, author, menu);
+
+  const copy = document.createElement("p");
+  copy.className = "post-copy";
+  copy.textContent = text;
+  const meta = document.createElement("div");
+  meta.className = "post-meta";
+  const reaction = document.createElement("span");
+  reaction.className = "reaction-stack";
+  const like = document.createElement("span");
+  like.className = "reaction-like";
+  like.textContent = "♥";
+  reaction.append(like);
+  const count = document.createElement("span");
+  count.className = "reaction-count";
+  count.textContent = "0";
+  const commentCount = document.createElement("a");
+  commentCount.href = "post.html";
+  commentCount.textContent = "0 comments · 0 shares";
+  meta.append(reaction, count, commentCount);
+
+  const divider = document.createElement("div");
+  divider.className = "card-divider";
+  const actions = document.createElement("div");
+  actions.className = "post-actions";
+  const likeButton = document.createElement("button");
+  likeButton.className = "like-button";
+  likeButton.dataset.action = "like";
+  likeButton.innerHTML = "<span>♡</span> Like";
+  const commentLink = document.createElement("a");
+  commentLink.href = "post.html";
+  commentLink.innerHTML = "<span>▢</span> Comment";
+  const shareButton = document.createElement("button");
+  shareButton.dataset.action = "share";
+  shareButton.innerHTML = "<span>↗</span> Share";
+  actions.append(likeButton, commentLink, shareButton);
+
+  const quickComment = document.createElement("div");
+  quickComment.className = "quick-comment";
+  const commentAvatar = avatarLink.cloneNode();
+  commentAvatar.className = "avatar avatar-tiny";
+  const commentForm = document.createElement("form");
+  commentForm.dataset.commentForm = "";
+  const commentInput = document.createElement("input");
+  commentInput.name = "comment";
+  commentInput.placeholder = "Write a comment...";
+  commentInput.setAttribute("aria-label", "Write a comment");
+  const send = document.createElement("button");
+  send.setAttribute("aria-label", "Send comment");
+  send.textContent = "➤";
+  commentForm.append(commentInput, send);
+  quickComment.append(commentAvatar, commentForm);
+
+  post.append(header, copy);
+  if (imageUrl) {
+    const image = document.createElement("img");
+    image.className = "post-image";
+    image.src = imageUrl;
+    image.alt = "Photo shared by Alex Morgan";
+    post.append(image);
+  }
+  post.append(meta, divider, actions, quickComment);
+  return post;
+}
+
+document.addEventListener("click", (event) => {
+  const target = event.target.closest("[data-action]");
+  if (!target) return;
+
+  switch (target.dataset.action) {
+    case "like": {
+      const liked = target.classList.toggle("liked");
+      target.querySelector("span").textContent = liked ? "♥" : "♡";
+      const post = target.closest("[data-post]");
+      const count = post.querySelector(".reaction-count");
+      if (count) {
+        const amount = Number(count.textContent) + (liked ? 1 : -1);
+        count.textContent = String(Math.max(0, amount));
+      }
+      break;
+    }
+    case "share":
+      showToast("Your post is ready to share.");
+      break;
+    case "compose":
+      document.querySelector(".composer-dialog")?.showModal();
+      document.querySelector("#post-message")?.focus();
+      break;
+    case "photo":
+      document.querySelector("#post-photo")?.click();
+      break;
+    case "feeling":
+      showToast("Add a feeling to your post.");
+      break;
+    case "notify":
+      showToast("You're all caught up!");
+      break;
+    case "menu":
+      document.body.classList.toggle("menu-open");
+      showToast(document.body.classList.contains("menu-open") ? "Menu opened." : "Menu closed.");
+      break;
+    case "more":
+    case "post-menu":
+      showToast("More options are coming soon.");
+      break;
+    case "stories":
+      showToast("You've seen all recent stories.");
+      break;
+    case "search-contacts":
+      showToast("Start typing in search to find people.");
+      document.querySelector("#site-search")?.focus();
+      break;
+    case "focus-comment":
+      document.querySelector("[data-comment-form] input")?.focus();
+      break;
+    case "close-composer":
+      target.closest("dialog")?.close();
+      break;
+    case "edit-profile":
+      showToast("Profile editing is coming soon.");
+      break;
+    case "add-friend":
+      if (target.textContent.trim() === "Confirm") {
+        target.textContent = "Friends";
+        target.classList.remove("button-primary");
+        target.classList.add("button-secondary");
+        target.disabled = true;
+        showToast("Friend request confirmed.");
+      } else if (target.textContent.trim() === "Add friend") {
+        target.textContent = "Request sent";
+        target.disabled = true;
+        showToast("Friend request sent.");
+      }
+      break;
+    case "add-story":
+      target.textContent = target.dataset.added === "true" ? "＋ Add to story" : "✓ Added to story";
+      target.dataset.added = target.dataset.added === "true" ? "false" : "true";
+      break;
+    case "dismiss":
+      target.closest(".person-card")?.remove();
+      showToast("Suggestion removed.");
+      break;
+    case "watch": {
+      const playing = target.classList.toggle("playing");
+      const playButton = target.querySelector(".play-button");
+      if (playButton) playButton.textContent = playing ? "Ⅱ" : "▶";
+      showToast(playing ? "Video preview playing." : "Video preview paused.");
+      break;
+    }
+    case "listing":
+      showToast("Listing details are available from the seller.");
+      break;
+    case "sell":
+      showToast("Create listing is ready.");
+      break;
+    case "join-group":
+      target.textContent = "Joined";
+      target.disabled = true;
+      showToast("You joined the group.");
+      break;
+    case "create-group":
+      showToast("Create group is ready.");
+      break;
+    case "mark-read":
+      document.querySelectorAll(".notification-card.unread").forEach((notification) => notification.classList.remove("unread"));
+      document.querySelectorAll(".notification-unread").forEach((dot) => dot.remove());
+      showToast("Notifications marked as read.");
+      break;
+    case "notification-settings":
+      showToast("Notification settings are coming soon.");
+      break;
+    case "new-message":
+      document.querySelector("#chat-search")?.focus();
+      showToast("Choose someone to start a conversation.");
+      break;
+    case "select-chat":
+      document.querySelectorAll(".conversation").forEach((conversation) => conversation.classList.remove("selected"));
+      target.classList.add("selected");
+      target.querySelector(".unread-dot")?.remove();
+      document.querySelector(".chat-header strong").textContent = target.dataset.chatName;
+      document.querySelector(".chat-header .avatar").style.setProperty("--avatar", target.querySelector(".avatar").style.getPropertyValue("--avatar"));
+      document.querySelector(".chat-messages").innerHTML = '<p class="chat-date">TODAY</p>';
+      break;
+  }
+});
+
+document.addEventListener("submit", (event) => {
+  const messageForm = event.target.closest("[data-message-form]");
+  if (messageForm) {
+    event.preventDefault();
+    const input = messageForm.elements.message;
+    const text = input.value.trim();
+    if (!text) return;
+    const bubble = document.createElement("div");
+    bubble.className = "message-bubble outgoing";
+    bubble.textContent = text;
+    const messages = document.querySelector(".chat-messages");
+    messages.append(bubble);
+    messages.scrollTop = messages.scrollHeight;
+    input.value = "";
+    input.focus();
+    return;
+  }
+
+  const authForm = event.target.closest("[data-login-form]");
+  if (authForm) {
+    event.preventDefault();
+    authForm.querySelector(".auth-message").textContent = "This is a front-end demo. Accounts are not connected.";
+    return;
+  }
+
+  const postForm = event.target.closest("[data-post-form]");
+  if (postForm) {
+    event.preventDefault();
+    const message = postForm.elements.message.value.trim();
+    const photo = postForm.elements.photo.files[0];
+    if (!message && !photo) {
+      postForm.elements.message.focus();
+      return;
+    }
+    const feed = document.querySelector(".feed-column, .profile-feed");
+    const firstPost = feed?.querySelector("[data-post]");
+    if (!firstPost) return;
+    const imageUrl = photo ? URL.createObjectURL(photo) : "";
+    firstPost.before(createPost(message, imageUrl));
+    postForm.reset();
+    postForm.closest("dialog").close();
+    showToast("Your post was shared.");
+    return;
+  }
+
+  const form = event.target.closest("[data-comment-form]");
+  if (!form) return;
+  event.preventDefault();
+  addComment(form);
+});
+
+document.querySelector("#post-photo")?.addEventListener("change", (event) => {
+  if (!event.currentTarget.files.length) return;
+  document.querySelector(".composer-dialog")?.showModal();
+  document.querySelector("#post-message")?.focus();
+});
+
+function filterElements(input, selector) {
+  const query = input.value.trim().toLocaleLowerCase();
+  document.querySelectorAll(selector).forEach((element) => {
+    element.hidden = Boolean(query) && !element.textContent.toLocaleLowerCase().includes(query);
+  });
+}
+
+document.querySelector("#site-search")?.addEventListener("input", (event) => {
+  filterElements(event.currentTarget, "[data-post], [data-listing], [data-video], [data-notification], .person-card, .group-card, .conversation");
+});
+
+document.querySelector("#market-search")?.addEventListener("input", (event) => {
+  filterElements(event.currentTarget, "[data-listing]");
+});
+
+document.querySelector("#watch-search")?.addEventListener("input", (event) => {
+  filterElements(event.currentTarget, "[data-video]");
+});
+
+document.querySelector("#chat-search")?.addEventListener("input", (event) => {
+  filterElements(event.currentTarget, ".conversation");
+});
+
+/* Keep the feed search scoped to posts when running on the home/profile screens. */
