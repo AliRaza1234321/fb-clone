@@ -1787,6 +1787,14 @@ button {
   padding: 12px 4px;
 }
 
+.group-row .group-avatar:not([style]) {
+  display: grid;
+  place-items: center;
+  background-color: #e7f3ff;
+  color: var(--blue);
+  font-weight: 700;
+}
+
 .group-row .group-avatar {
   background-image: var(--photo);
 }
