@@ -304,6 +304,14 @@ document.addEventListener("click", (event) => {
       document.body.dataset.listingFilter = target.dataset.filter;
       updateMarketplaceListings();
       break;
+    case "clear-marketplace":
+      document.querySelector("#market-search").value = "";
+      document.querySelector("#site-search").value = "";
+      document.querySelector("#listing-sort").value = "featured";
+      document.body.dataset.listingFilter = "all";
+      document.querySelectorAll(".marketplace-filter").forEach((filter) => filter.classList.toggle("selected", filter.dataset.filter === "all"));
+      updateMarketplaceListings();
+      break;
     case "sell":
       showToast("Create listing is ready.");
       break;
@@ -493,6 +501,23 @@ function updateMarketplaceListings() {
     const matchesQuery = listing.textContent.toLocaleLowerCase().includes(query);
     listing.hidden = !matchesQuery || (filter === "saved" && !saved);
   });
+  const visibleCount = listings.filter((listing) => !listing.hidden).length;
+  const countLabel = document.querySelector("#listing-count");
+  if (countLabel) {
+    countLabel.textContent = `${visibleCount} ${visibleCount === 1 ? "find" : "nearby finds"}`;
+  }
+  const emptyState = document.querySelector("[data-marketplace-empty]");
+  if (emptyState) {
+    emptyState.hidden = visibleCount > 0;
+    const description = emptyState.querySelector("p");
+    description.textContent = filter === "saved" && !query
+      ? "Save a listing to keep it handy, or browse all nearby finds."
+      : "Try another search or clear your filters to see all nearby finds.";
+  }
+  const clearButton = document.querySelector("[data-action='clear-marketplace']");
+  if (clearButton) {
+    clearButton.hidden = !query && filter === "all";
+  }
   const sort = document.querySelector("#listing-sort")?.value || "featured";
   const direction = sort === "price-low" ? 1 : -1;
   listings.sort((first, second) => sort === "featured"

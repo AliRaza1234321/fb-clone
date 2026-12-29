@@ -1851,6 +1851,12 @@ button {
   gap: 8px;
 }
 
+.marketplace-tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
 .marketplace-toolbar select {
   min-height: 36px;
   padding: 0 30px 0 10px;
@@ -1860,6 +1866,33 @@ button {
   color: #1c1e21;
   font: inherit;
   font-weight: 600;
+}
+
+.marketplace-empty {
+  padding: 38px 20px;
+  text-align: center;
+}
+
+.marketplace-empty > span {
+  display: inline-grid;
+  width: 56px;
+  height: 56px;
+  place-items: center;
+  border-radius: 50%;
+  background: #e7f3ff;
+  color: var(--blue);
+  font-size: 30px;
+}
+
+.marketplace-empty h2 {
+  margin: 12px 0 6px;
+  font-size: 20px;
+}
+
+.marketplace-empty p {
+  margin: 0 auto 16px;
+  color: var(--muted);
+  line-height: 1.5;
 }
 
 .save-listing {
