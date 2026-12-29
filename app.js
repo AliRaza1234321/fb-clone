@@ -313,7 +313,11 @@ document.addEventListener("click", (event) => {
       showToast("You joined the group.");
       break;
     case "create-group":
-      showToast("Create group is ready.");
+      document.querySelector(".group-dialog")?.showModal();
+      document.querySelector("#group-name")?.focus();
+      break;
+    case "close-group-dialog":
+      target.closest("dialog")?.close();
       break;
     case "mark-read":
       document.querySelectorAll(".notification-card.unread").forEach((notification) => notification.classList.remove("unread"));
